@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Records</title>
+<style>
+:root {
+	--primary: #6366f1;
+	--primary-dark: #4f46e5;
+	--bg: #f4f5fb;
+	--card: #ffffff;
+	--text: #1e1b4b;
+	--muted: #6b7280;
+	--border: #e8eaf3;
+	--input: #ffffff;
+	--hover: #f5f7ff;
+	--thead: #f9fafc;
+	--danger: #ef4444;
+	--success: #10b981;
+	--shadow: 0 6px 24px rgba(79, 70, 229, 0.08);
+}
+
+[data-theme="dark"] {
+	--bg: #0f1020;
+	--card: #1a1b2e;
+	--text: #e8e9f7;
+	--muted: #9a9db8;
+	--border: #2a2c45;
+	--input: #14152a;
+	--hover: #222440;
+	--thead: #16172b;
+	--shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", system-ui, Arial, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	transition: background 0.3s, color 0.3s;
+}
+
+/* Header */
+header {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777);
+	color: #fff;
+	padding: 38px 20px 70px;
+}
+
+header::before, header::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.1);
+}
+
+header::before {
+	width: 260px;
+	height: 260px;
+	top: -90px;
+	right: -60px;
+}
+
+header::after {
+	width: 160px;
+	height: 160px;
+	bottom: -80px;
+	left: 20%;
+}
+
+.inner, main {
+	max-width: 1150px;
+	margin: 0 auto;
+}
+
+.inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+header h1 {
+	margin: 0;
+	font-size: 28px;
+	letter-spacing: 0.3px;
+}
+
+header p {
+	margin: 6px 0 0;
+	opacity: 0.85;
+	font-size: 14px;
+}
+
+#themeBtn {
+	background: rgba(255, 255, 255, 0.18);
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	color: #fff;
+	padding: 9px 16px;
+	border-radius: 30px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	backdrop-filter: blur(6px);
+	transition: background 0.2s;
+	white-space: nowrap;
+}
+
+#themeBtn:hover {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+main {
+	padding: 0 20px 50px;
+}
+
+/* Stat cards */
+.stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 14px;
+	margin-top: -42px;
+	position: relative;
+	z-index: 2;
+}
+
+.stat {
+	background: var(--card);
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	padding: 16px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	transition: transform 0.2s;
+}
+
+.stat:hover {
+	transform: translateY(-4px);
+}
+
+.stat-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	flex-shrink: 0;
+}
+
+.stat:nth-child(1) .stat-icon {
+	background: rgba(99, 102, 241, 0.15);
+}
+
+.stat:nth-child(2) .stat-icon {
+	background: rgba(236, 72, 153, 0.15);
+}
+
+.stat:nth-child(3) .stat-icon {
+	background: rgba(16, 185, 129, 0.15);
+}
+
+.stat:nth-child(4) .stat-icon {
+	background: rgba(245, 158, 11, 0.15);
+}
+
+.stat:nth-child(5) .stat-icon {
+	background: rgba(14, 165, 233, 0.15);
+}
+
+.stat-label {
+	font-size: 11px;
+	color: var(--muted);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.stat-value {
+	font-size: 19px;
+	font-weight: 700;
+	margin-top: 2px;
+}
+
+/* Tabs */
+.tabs {
+	display: flex;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.tab {
+	padding: 10px 22px;
+	border: none;
+	border-radius: 30px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 700;
+	font-family: inherit;
+	background: var(--card);
+	color: var(--muted);
+	box-shadow: var(--shadow);
+	transition: all 0.2s;
+}
+
+.tab:hover {
+	color: var(--primary);
+}
+
+.tab.active {
+	background: linear-gradient(135deg, #6366f1, #7c3aed);
+	color: #fff;
+}
+
+.hidden {
+	display: none;
+}
+
+/* Cards */
+.card {
+	background: var(--card);
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	padding: 22px;
+	margin-top: 20px;
+	transition: background 0.3s;
+}
+
+.card h3 {
+	margin: 0 0 16px;
+	font-size: 17px;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 16px;
+}
+
+label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--muted);
+	margin-bottom: 6px;
+}
+
+input, select {
+	width: 100%;
+	padding: 11px 13px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	font-size: 14px;
+	font-family: inherit;
+	background: var(--input);
+	color: var(--text);
+	transition: border 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+	color: var(--muted);
+	opacity: 0.7;
+}
+
+input:focus, select:focus {
+	outline: none;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+[data-theme="dark"] input[type="date"] {
+	color-scheme: dark;
+}
+
+.actions {
+	margin-top: 18px;
+	display: flex;
+	gap: 10px;
+}
+
+.btn {
+	padding: 10px 20px;
+	border: none;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+	font-family: inherit;
+}
+
+.btn:active {
+	transform: scale(0.97);
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #6366f1, #7c3aed);
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary:hover {
+	box-shadow: 0 6px 16px rgba(99, 102, 241, 0.5);
+	transform: translateY(-1px);
+}
+
+.btn-light {
+	background: var(--hover);
+	color: var(--text);
+	border: 1px solid var(--border);
+}
+
+.btn-light:hover {
+	background: var(--border);
+}
+
+.btn-sm {
+	padding: 6px 13px;
+	font-size: 13px;
+	border-radius: 8px;
+}
+
+.btn-edit {
+	background: rgba(99, 102, 241, 0.14);
+	color: var(--primary);
+}
+
+.btn-edit:hover {
+	background: rgba(99, 102, 241, 0.26);
+}
+
+.btn-delete {
+	background: rgba(239, 68, 68, 0.14);
+	color: var(--danger);
+}
+
+.btn-delete:hover {
+	background: rgba(239, 68, 68, 0.26);
+}
+
+.btn-approve {
+	background: rgba(16, 185, 129, 0.16);
+	color: #059669;
+}
+
+.btn-approve:hover {
+	background: rgba(16, 185, 129, 0.3);
+}
+
+.editing {
+	box-shadow: 0 0 0 2px var(--primary), var(--shadow);
+}
+
+.search-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.search-row input {
+	width: 220px;
+}
+
+.search-row select {
+	width: 220px;
+}
+
+.table-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 14px;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.table-head h3 {
+	margin: 0;
+}
+
+.filters {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.filters select {
+	width: 180px;
+	padding: 8px 12px;
+}
+
+#count, #leaveCount {
+	background: rgba(99, 102, 241, 0.14);
+	color: var(--primary);
+	padding: 5px 14px;
+	border-radius: 20px;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th {
+	text-align: left;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--muted);
+	background: var(--thead);
+	padding: 13px 12px;
+	border-bottom: 1px solid var(--border);
+	white-space: nowrap;
+}
+
+th:first-child {
+	border-radius: 10px 0 0 10px;
+}
+
+th:last-child {
+	border-radius: 0 10px 10px 0;
+}
+
+td {
+	padding: 13px 12px;
+	border-bottom: 1px solid var(--border);
+	font-size: 14px;
+}
+
+tbody tr {
+	animation: fadeIn 0.35s ease both;
+	transition: background 0.15s;
+}
+
+tbody tr:hover {
+	background: var(--hover);
+}
+
+@keyframes fadeIn {from { opacity:0;
+	transform: translateY(6px);
+}
+
+to {
+	opacity: 1;
+	transform: none;
+}
+
+}
+.date, .money {
+	white-space: nowrap;
+}
+
+.money {
+	font-weight: 600;
+}
+
+.empty {
+	text-align: center;
+	color: var(--muted);
+	padding: 36px;
+}
+
+.reason {
+	max-width: 200px;
+	color: var(--muted);
+}
+
+.person {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, hsl(var(--h) 70% 56%),
+		hsl(calc(var(--h)+ 40) 70% 48%));
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.badge {
+	background: hsl(var(--h) 80% 55%/0.16);
+	color: hsl(var(--h) 65% 36%);
+	padding: 4px 11px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+[data-theme="dark"] .badge {
+	color: hsl(var(--h) 85% 74%);
+}
+
+.status {
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.s-PENDING {
+	background: rgba(245, 158, 11, 0.18);
+	color: #b45309;
+}
+
+.s-APPROVED {
+	background: rgba(16, 185, 129, 0.18);
+	color: #047857;
+}
+
+.s-REJECTED {
+	background: rgba(239, 68, 68, 0.16);
+	color: #b91c1c;
+}
+
+[data-theme="dark"] .s-PENDING {
+	color: #fbbf24;
+}
+
+[data-theme="dark"] .s-APPROVED {
+	color: #34d399;
+}
+
+[data-theme="dark"] .s-REJECTED {
+	color: #f87171;
+}
+
+.row-actions {
+	display: flex;
+	gap: 8px;
+}
+
+/* Toast */
+#toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	background: var(--text);
+	color: var(--card);
+	padding: 13px 22px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 600;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	transform: translateY(20px);
+	pointer-events: none;
+	transition: opacity 0.3s, transform 0.3s;
+	z-index: 10;
+}
+
+#toast.show {
+	opacity: 1;
+	transform: none;
+}
+
+#toast.error {
+	background: var(--danger);
+	color: #fff;
+}
+
+#toast.success {
+	background: var(--success);
+	color: #fff;
+}
+</style>
+</head>
+<body>
+	<header>
+		<div class="inner">
+			<div>
+				<h1>Employee Record Management</h1>
+				<p>Add, search, update and manage your employees and their leave</p>
+			</div>
+			<button id="themeBtn" onclick="toggleTheme()">🌙 Dark mode</button>
+		</div>
+	</header>
+
+	<main>
+		<div class="stats">
+			<div class="stat">
+				<div class="stat-icon">👥</div>
+				<div>
+					<div class="stat-label">Employees</div>
+					<div class="stat-value" id="statTotal">0</div>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">🏢</div>
+				<div>
+					<div class="stat-label">Departments</div>
+					<div class="stat-value" id="statDepts">0</div>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">📊</div>
+				<div>
+					<div class="stat-label">Average Salary</div>
+					<div class="stat-value" id="statAvg">₹0</div>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">💰</div>
+				<div>
+					<div class="stat-label">Total Payroll</div>
+					<div class="stat-value" id="statPayroll">₹0</div>
+				</div>
+			</div>
+			<div class="stat">
+				<div class="stat-icon">⏳</div>
+				<div>
+					<div class="stat-label">Pending Leaves</div>
+					<div class="stat-value" id="statPending">0</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="tabs">
+			<button class="tab active" id="tabBtnEmployees"
+				onclick="switchTab('employees')">👥 Employees</button>
+			<button class="tab" id="tabBtnLeaves" onclick="switchTab('leaves')">🏖️
+				Leave</button>
+		</div>
+
+		<!-- EMPLOYEES TAB -->
+		<div id="tab-employees">
+			<div class="card" id="formCard">
+				<h3 id="formTitle">Add Employee</h3>
+				<div class="form-grid">
+					<div>
+						<label>Name</label><input id="name" placeholder="e.g. Arun">
+					</div>
+					<div>
+						<label>Email</label><input id="email"
+							placeholder="e.g. arun@mail.com">
+					</div>
+					<div>
+						<label>Department</label> <select id="department"><option
+								value="">Select department</option></select>
+					</div>
+					<div>
+						<label>Designation</label><input id="designation"
+							placeholder="e.g. Developer">
+					</div>
+					<div>
+						<label>Salary</label><input id="salary" type="number"
+							placeholder="e.g. 45000">
+					</div>
+					<div>
+						<label>Joining Date</label><input id="joiningDate" type="date">
+					</div>
+				</div>
+				<div class="actions">
+					<button id="saveBtn" class="btn btn-primary"
+						onclick="saveEmployee()">Add</button>
+					<button class="btn btn-light" onclick="resetForm()">Clear</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<h3>Departments</h3>
+				<div class="search-row">
+					<input id="newDept" placeholder="New department name">
+					<button class="btn btn-primary" onclick="addDepartment()">Add
+						Department</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<h3>Search</h3>
+				<div class="search-row">
+					<input id="searchDept" placeholder="Search by department">
+					<button class="btn btn-light" onclick="searchEmployees()">Search
+						Dept</button>
+					<input id="searchName" placeholder="Search by name">
+					<button class="btn btn-light" onclick="searchByName()">Search
+						Name</button>
+					<button class="btn btn-primary" onclick="loadEmployees()">Show
+						All</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="table-head">
+					<h3>Employees</h3>
+					<span id="count"></span>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Name</th>
+								<th>Email</th>
+								<th>Department</th>
+								<th>Designation</th>
+								<th>Salary</th>
+								<th>Joining Date</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody id="tableBody"></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<!-- LEAVE TAB -->
+		<div id="tab-leaves" class="hidden">
+			<div class="card">
+				<h3>Apply for Leave</h3>
+				<div class="form-grid">
+					<div>
+						<label>Employee</label> <select id="leaveEmployee"><option
+								value="">Select employee</option></select>
+					</div>
+					<div>
+						<label>Leave Type</label> <select id="leaveType">
+							<option value="SICK">Sick</option>
+							<option value="CASUAL">Casual</option>
+							<option value="ANNUAL">Annual</option>
+						</select>
+					</div>
+					<div>
+						<label>Start Date</label><input id="leaveStart" type="date"
+							onchange="syncEndDate()">
+					</div>
+					<div>
+						<label>End Date</label><input id="leaveEnd" type="date">
+					</div>
+					<div>
+						<label>Reason</label><input id="leaveReason"
+							placeholder="e.g. Fever">
+					</div>
+				</div>
+				<div class="actions">
+					<button class="btn btn-primary" onclick="applyLeave()">Apply
+						Leave</button>
+					<button class="btn btn-light" onclick="resetLeaveForm()">Clear</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="table-head">
+					<h3>Leave Requests</h3>
+					<div class="filters">
+						<select id="leaveFilterEmployee" onchange="renderLeaves()"><option
+								value="">All employees</option></select> <select id="leaveFilterStatus"
+							onchange="renderLeaves()">
+							<option value="">All statuses</option>
+							<option value="PENDING">Pending</option>
+							<option value="APPROVED">Approved</option>
+							<option value="REJECTED">Rejected</option>
+						</select> <span id="leaveCount"></span>
+					</div>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Employee</th>
+								<th>Type</th>
+								<th>From</th>
+								<th>To</th>
+								<th>Days</th>
+								<th>Reason</th>
+								<th>Status</th>
+								<th>Applied On</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody id="leaveBody"></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<div id="toast"></div>
+
+	<script>
+    const API = "/api/employees";
+    const DEPT_API = "/api/departments";
+    const LEAVE_API = "/api/leaves";
+    let editId = null;
+    let allLeaves = [];
+
+    function esc(text) {
+      const d = document.createElement("div");
+      d.textContent = text;
+      return d.innerHTML;
+    }
+
+    function hue(str) {
+      let h = 0;
+      for (const c of String(str).toLowerCase()) h = (h * 31 + c.charCodeAt(0)) % 360;
+      return h;
+    }
+
+    function rupees(n) {
+      return "₹" + Math.round(n).toLocaleString("en-IN");
+    }
+
+    function deptName(e) {
+      return e.department ? e.department.name : "-";
+    }
+
+    function cap(s) {
+      return s.charAt(0) + s.slice(1).toLowerCase();
+    }
+
+    async function serverMessage(res, fallback) {
+      try {
+        const data = await res.json();
+        if (data.errors) return Object.values(data.errors)[0];
+        if (data.message) return data.message;
+      } catch (e) {}
+      return fallback;
+    }
+
+    function toast(message, type) {
+      const t = document.getElementById("toast");
+      t.textContent = message;
+      t.className = "show " + (type || "");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.className = "", 3000);
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      setTheme(dark ? "light" : "dark");
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+
+    function switchTab(name) {
+      document.getElementById("tab-employees").classList.toggle("hidden", name !== "employees");
+      document.getElementById("tab-leaves").classList.toggle("hidden", name !== "leaves");
+      document.getElementById("tabBtnEmployees").classList.toggle("active", name === "employees");
+      document.getElementById("tabBtnLeaves").classList.toggle("active", name === "leaves");
+    }
+
+    /* ---------- Departments ---------- */
+    async function loadDepartments() {
+      const res = await fetch(DEPT_API);
+      const list = await res.json();
+      const select = document.getElementById("department");
+      const current = select.value;
+      let html = '<option value="">Select department</option>';
+      list.forEach(d => { html += `<option value="${d.id}">${esc(d.name)}</option>`; });
+      select.innerHTML = html;
+      select.value = current;
+    }
+
+    async function addDepartment() {
+      const input = document.getElementById("newDept");
+      const name = input.value.trim();
+      if (!name) { toast("Enter a department name", "error"); return; }
+
+      const res = await fetch(DEPT_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name })
+      });
+
+      if (!res.ok) { toast(await serverMessage(res, "Could not add department"), "error"); return; }
+
+      input.value = "";
+      await loadDepartments();
+      toast("Department added", "success");
+    }
+
+    /* ---------- Employees ---------- */
+    function updateStats(list) {
+      const total = list.length;
+      const payroll = list.reduce((sum, e) => sum + Number(e.salary), 0);
+      const depts = new Set(list.map(e => deptName(e))).size;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statDepts").textContent = depts;
+      document.getElementById("statAvg").textContent = rupees(total ? payroll / total : 0);
+      document.getElementById("statPayroll").textContent = rupees(payroll);
+    }
+
+    function fillEmployeeDropdowns(list) {
+      const applySelect = document.getElementById("leaveEmployee");
+      const filterSelect = document.getElementById("leaveFilterEmployee");
+      const applyCurrent = applySelect.value;
+      const filterCurrent = filterSelect.value;
+
+      let applyHtml = '<option value="">Select employee</option>';
+      let filterHtml = '<option value="">All employees</option>';
+      list.forEach(e => {
+        const opt = `<option value="${e.id}">${esc(e.name)}</option>`;
+        applyHtml += opt;
+        filterHtml += opt;
+      });
+      applySelect.innerHTML = applyHtml;
+      filterSelect.innerHTML = filterHtml;
+      applySelect.value = applyCurrent;
+      filterSelect.value = filterCurrent;
+    }
+
+    function showRows(list) {
+      const body = document.getElementById("tableBody");
+      document.getElementById("count").textContent = list.length + " employee(s)";
+
+      if (list.length === 0) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">No employees found</td></tr>';
+        return;
+      }
+
+      let html = "";
+      list.forEach(e => {
+        html += `<tr>
+          <td>${e.id}</td>
+          <td><div class="person"><span class="avatar" style="--h:${hue(e.name)}">${esc(e.name.charAt(0).toUpperCase())}</span>${esc(e.name)}</div></td>
+          <td>${esc(e.email)}</td>
+          <td><span class="badge" style="--h:${hue(deptName(e))}">${esc(deptName(e))}</span></td>
+          <td>${esc(e.designation)}</td>
+          <td class="money">${rupees(e.salary)}</td>
+          <td class="date">${e.joiningDate || "-"}</td>
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-sm btn-edit" onclick="editEmployee(${e.id})">Edit</button>
+              <button class="btn btn-sm btn-delete" onclick="deleteEmployee(${e.id})">Delete</button>
+            </div>
+          </td></tr>`;
+      });
+      body.innerHTML = html;
+    }
+
+    async function loadEmployees() {
+      const res = await fetch(API);
+      const list = await res.json();
+      updateStats(list);
+      fillEmployeeDropdowns(list);
+      showRows(list);
+    }
+
+    async function searchEmployees() {
+      const dept = document.getElementById("searchDept").value;
+      const res = await fetch(API + "/search?dept=" + encodeURIComponent(dept));
+      showRows(await res.json());
+    }
+
+    async function searchByName() {
+      const name = document.getElementById("searchName").value;
+      const res = await fetch(API + "/search/name?name=" + encodeURIComponent(name));
+      showRows(await res.json());
+    }
+
+    async function saveEmployee() {
+      const deptId = document.getElementById("department").value;
+      const employee = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        department: deptId ? { id: Number(deptId) } : null,
+        designation: document.getElementById("designation").value,
+        salary: parseFloat(document.getElementById("salary").value) || 0,
+        joiningDate: document.getElementById("joiningDate").value || null
+      };
+
+      const wasEditing = editId !== null;
+      const url = wasEditing ? API + "/" + editId : API;
+      const method = wasEditing ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(employee)
+      });
+
+      if (!res.ok) {
+        toast(await serverMessage(res, "Could not save employee"), "error");
+        return;
+      }
+      resetForm();
+      loadEmployees();
+      loadLeaves();
+      toast(wasEditing ? "Employee updated" : "Employee added", "success");
+    }
+
+    async function editEmployee(id) {
+      const res = await fetch(API + "/" + id);
+      const e = await res.json();
+      document.getElementById("name").value = e.name;
+      document.getElementById("email").value = e.email;
+      document.getElementById("department").value = e.department ? e.department.id : "";
+      document.getElementById("designation").value = e.designation;
+      document.getElementById("salary").value = e.salary;
+      document.getElementById("joiningDate").value = e.joiningDate || "";
+      editId = id;
+      document.getElementById("saveBtn").textContent = "Update";
+      document.getElementById("formTitle").textContent = "Edit Employee";
+      document.getElementById("formCard").classList.add("editing");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteEmployee(id) {
+      if (!confirm("Delete this employee? Their leave requests will be deleted too.")) return;
+      const res = await fetch(API + "/" + id, { method: "DELETE" });
+      if (!res.ok) { toast(await serverMessage(res, "Could not delete employee"), "error"); return; }
+      loadEmployees();
+      loadLeaves();
+      toast("Employee deleted", "success");
+    }
+
+    function resetForm() {
+      ["name", "email", "department", "designation", "salary", "joiningDate"]
+        .forEach(f => document.getElementById(f).value = "");
+      editId = null;
+      document.getElementById("saveBtn").textContent = "Add";
+      document.getElementById("formTitle").textContent = "Add Employee";
+      document.getElementById("formCard").classList.remove("editing");
+    }
+
+    /* ---------- Leaves ---------- */
+    async function loadLeaves() {
+      const res = await fetch(LEAVE_API);
+      allLeaves = await res.json();
+      document.getElementById("statPending").textContent =
+        allLeaves.filter(l => l.status === "PENDING").length;
+      renderLeaves();
+    }
+
+    function renderLeaves() {
+      const empFilter = document.getElementById("leaveFilterEmployee").value;
+      const statusFilter = document.getElementById("leaveFilterStatus").value;
+
+      const list = allLeaves.filter(l =>
+        (!empFilter || String(l.employee.id) === empFilter) &&
+        (!statusFilter || l.status === statusFilter));
+
+      const body = document.getElementById("leaveBody");
+      document.getElementById("leaveCount").textContent = list.length + " request(s)";
+
+      if (list.length === 0) {
+        body.innerHTML = '<tr><td colspan="10" class="empty">No leave requests found</td></tr>';
+        return;
+      }
+
+      let html = "";
+      list.forEach(l => {
+        const name = l.employee.name;
+        let actions = '<span style="color:var(--muted)">-</span>';
+        if (l.status === "PENDING") {
+          actions = `<div class="row-actions">
+              <button class="btn btn-sm btn-approve" onclick="decideLeave(${l.id}, 'approve')">Approve</button>
+              <button class="btn btn-sm btn-delete" onclick="decideLeave(${l.id}, 'reject')">Reject</button>
+              <button class="btn btn-sm btn-light" onclick="cancelLeave(${l.id})">Cancel</button>
+            </div>`;
+        }
+        html += `<tr>
+          <td>${l.id}</td>
+          <td><div class="person"><span class="avatar" style="--h:${hue(name)}">${esc(name.charAt(0).toUpperCase())}</span>${esc(name)}</div></td>
+          <td>${cap(l.leaveType)}</td>
+          <td class="date">${l.startDate}</td>
+          <td class="date">${l.endDate}</td>
+          <td>${l.days}</td>
+          <td class="reason">${esc(l.reason)}</td>
+          <td><span class="status s-${l.status}">${cap(l.status)}</span></td>
+          <td class="date">${l.appliedOn || "-"}</td>
+          <td>${actions}</td></tr>`;
+      });
+      body.innerHTML = html;
+    }
+
+    function syncEndDate() {
+      const start = document.getElementById("leaveStart").value;
+      const end = document.getElementById("leaveEnd");
+      if (start && (!end.value || end.value < start)) end.value = start;
+    }
+
+    async function applyLeave() {
+      const empId = document.getElementById("leaveEmployee").value;
+      const request = {
+        employee: empId ? { id: Number(empId) } : null,
+        leaveType: document.getElementById("leaveType").value,
+        startDate: document.getElementById("leaveStart").value || null,
+        endDate: document.getElementById("leaveEnd").value || null,
+        reason: document.getElementById("leaveReason").value
+      };
+
+      const res = await fetch(LEAVE_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request)
+      });
+
+      if (!res.ok) {
+        toast(await serverMessage(res, "Could not apply leave"), "error");
+        return;
+      }
+      resetLeaveForm();
+      loadLeaves();
+      toast("Leave request submitted", "success");
+    }
+
+    async function decideLeave(id, action) {
+      const res = await fetch(LEAVE_API + "/" + id + "/" + action, { method: "PUT" });
+      if (!res.ok) { toast(await serverMessage(res, "Could not update leave"), "error"); loadLeaves(); return; }
+      loadLeaves();
+      toast(action === "approve" ? "Leave approved" : "Leave rejected", "success");
+    }
+
+    async function cancelLeave(id) {
+      if (!confirm("Cancel this leave request?")) return;
+      const res = await fetch(LEAVE_API + "/" + id, { method: "DELETE" });
+      if (!res.ok) { toast(await serverMessage(res, "Could not cancel leave"), "error"); loadLeaves(); return; }
+      loadLeaves();
+      toast("Leave request cancelled", "success");
+    }
+
+    function resetLeaveForm() {
+      ["leaveEmployee", "leaveStart", "leaveEnd", "leaveReason"]
+        .forEach(f => document.getElementById(f).value = "");
+      document.getElementById("leaveType").value = "SICK";
+    }
+
+    /* ---------- Start ---------- */
+    let savedTheme = "light";
+    try { savedTheme = localStorage.getItem("theme") || "light"; } catch (e) {}
+    setTheme(savedTheme);
+    loadDepartments();
+    loadEmployees();
+    loadLeaves();
+  </script>
+</body>
+</html>
