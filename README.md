@@ -173,7 +173,7 @@ Hibernate manages table creation and updates automatically (`spring.jpa.hibernat
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/thalha547/employee-management-system.git
+git clone https://github.com/mohamedthalha-m/employee-management-system.git
 cd employee-management-system
 ```
 
@@ -236,4 +236,4 @@ Visit **http://localhost:8080/** in your browser.
 
 ## Author
 
-**Thalha** — [@thalha547](https://github.com/thalha547)
+**Mohamed Thalha M** — [@mohamedthalha-m](https://github.com/mohamedthalha-m)
